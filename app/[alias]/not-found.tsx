@@ -1,0 +1,26 @@
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import Link from "next/link";
+
+export default function NotFound() {
+  return (
+    <div className="mx-auto flex min-h-screen max-w-6xl items-center">
+      <Empty className="border border-dashed">
+        <EmptyHeader>
+          <EmptyTitle>404 - Not Found</EmptyTitle>
+          <EmptyDescription>
+            The route you're looking for doesn't exist.
+          </EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent className="text-muted-foreground [&>a:hover]:text-primary block text-sm/relaxed [&>a]:underline [&>a]:underline-offset-4">
+          <Link href="/">Click here</Link> to go back home.
+        </EmptyContent>
+      </Empty>
+    </div>
+  );
+}
