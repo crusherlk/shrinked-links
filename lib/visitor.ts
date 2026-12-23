@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { db } from "@/db";
-import { linkVisitors } from "@/db/schema";
+import { visitors } from "@/db/schema";
 
 type RequestHeaders = {
   get(name: string): string | null;
@@ -44,7 +44,7 @@ export const recordVisitor = async (
     null;
 
   await db
-    .insert(linkVisitors)
+    .insert(visitors)
     .values({
       id: nanoid(),
       linkId,
@@ -53,7 +53,7 @@ export const recordVisitor = async (
       referrer,
     })
     .onConflictDoUpdate({
-      target: [linkVisitors.linkId, linkVisitors.ip],
+      target: [visitors.linkId, visitors.ip],
       set: { updatedAt: sql`now()` },
     });
 };

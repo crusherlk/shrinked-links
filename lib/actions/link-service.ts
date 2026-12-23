@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/db";
-import { links, linkVisitors } from "@/db/schema";
+import { links, visitors } from "@/db/schema";
 import { isValidUrl } from "../validation";
 import { recordVisitor } from "../visitor";
 import { getCurrentSession } from "./auth-service";
@@ -136,10 +136,10 @@ export const findLinksByUser = async (
       id: links.id,
       url: links.url,
       createdAt: links.createdAt,
-      visitorCount: sql<number>`count(${linkVisitors.id})::int`,
+      visitorCount: sql<number>`count(${visitors.id})::int`,
     })
     .from(links)
-    .leftJoin(linkVisitors, eq(linkVisitors.linkId, links.id))
+    .leftJoin(visitors, eq(visitors.linkId, links.id))
     .where(eq(links.userId, passingId))
     .groupBy(links.id, links.url, links.createdAt)
     .orderBy(desc(links.createdAt));

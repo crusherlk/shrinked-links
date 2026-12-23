@@ -1,6 +1,6 @@
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { linkVisitors } from "@/db/schema";
+import { visitors } from "@/db/schema";
 
 export interface IVisitor {
   id: string;
@@ -17,15 +17,15 @@ export const findVisitorsByLink = async (
 ): Promise<IVisitor[]> => {
   return db
     .select({
-      id: linkVisitors.id,
-      linkId: linkVisitors.linkId,
-      ip: linkVisitors.ip,
-      userAgent: linkVisitors.userAgent,
-      referrer: linkVisitors.referrer,
-      createdAt: linkVisitors.createdAt,
-      updatedAt: linkVisitors.updatedAt,
+      id: visitors.id,
+      linkId: visitors.linkId,
+      ip: visitors.ip,
+      userAgent: visitors.userAgent,
+      referrer: visitors.referrer,
+      createdAt: visitors.createdAt,
+      updatedAt: visitors.updatedAt,
     })
-    .from(linkVisitors)
-    .where(eq(linkVisitors.linkId, linkId))
-    .orderBy(desc(linkVisitors.updatedAt), desc(linkVisitors.createdAt));
+    .from(visitors)
+    .where(eq(visitors.linkId, linkId))
+    .orderBy(desc(visitors.updatedAt), desc(visitors.createdAt));
 };

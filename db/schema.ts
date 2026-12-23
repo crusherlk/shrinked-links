@@ -17,8 +17,8 @@ export const links = pgTable(
   (table) => [index("links_userId_index").on(table.userId)],
 );
 
-export const linkVisitors = pgTable(
-  "link_visitors",
+export const visitors = pgTable(
+  "visitors",
   {
     id: varchar({ length: 21 }).notNull().primaryKey(),
     linkId: varchar({ length: 10 })
@@ -30,7 +30,5 @@ export const linkVisitors = pgTable(
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [
-    unique("link_visitors_linkId_ip_unique").on(table.linkId, table.ip),
-  ],
+  (table) => [unique("visitors_linkId_ip_unique").on(table.linkId, table.ip)],
 );
