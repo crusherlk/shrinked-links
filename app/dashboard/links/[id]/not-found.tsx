@@ -9,7 +9,7 @@ import {
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex min-h-full max-w-6xl items-center px-4">
+    <div className="mx-auto flex min-h-screen max-w-6xl items-center px-4">
       <Empty className="border border-dashed">
         <EmptyHeader>
           <EmptyTitle>404 - Link Not Found</EmptyTitle>

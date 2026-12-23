@@ -1,6 +1,6 @@
 "use server";
 
-import { desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
@@ -119,7 +119,7 @@ export const createLink = async (
   }
 };
 
-export interface IShortLink {
+export interface ILink {
   id: string;
   url: string;
   visitorCount: number;
@@ -128,7 +128,7 @@ export interface IShortLink {
 
 export const findLinksByUser = async (
   existingId?: string,
-): Promise<IShortLink[]> => {
+): Promise<ILink[]> => {
   const passingId = existingId || (await getCurrentSession()).user.id;
 
   return db
@@ -152,6 +152,20 @@ export const deleteLinkById = async (id: string) => {
   revalidatePath("/dashboard");
 };
 
+export const findOwnedLinkById = async (id: string, userId: string) => {
+  const [link] = await db
+    .select({
+      id: links.id,
+      url: links.url,
+      createdAt: links.createdAt,
+    })
+    .from(links)
+    .where(and(eq(links.id, id), eq(links.userId, userId)))
+    .limit(1);
+
+  return link;
+};
+
 // public
 export const findLinkById = async (id: string) => {
   const foundLinks = await db.select().from(links).where(eq(links.id, id));
@@ -166,8 +180,12 @@ export const redirectToUrl = async (id: string) => {
     notFound();
   }
 
-  const requestHeaders = await headers();
-  await recordVisitor(existingLink.id, requestHeaders);
+  try {
+    const requestHeaders = await headers();
+    await recordVisitor(existingLink.id, requestHeaders);
+  } catch (error) {
+    console.error("Failed to record visitor", error);
+  }
 
   // redirect outside
   redirect(existingLink.url);

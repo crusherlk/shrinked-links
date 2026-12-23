@@ -23,7 +23,7 @@ export const getVisitorIp = (requestHeaders: RequestHeaders) => {
 
   const realIp = requestHeaders.get("x-real-ip")?.trim();
 
-  return realIp || "unknown";
+  return realIp || null;
 };
 
 export const recordVisitor = async (
@@ -31,6 +31,12 @@ export const recordVisitor = async (
   requestHeaders: RequestHeaders,
 ) => {
   const ip = getVisitorIp(requestHeaders);
+
+  // Without an IP there is no way to attribute the visit to a Visitor.
+  if (!ip) {
+    return;
+  }
+
   const userAgent = requestHeaders.get("user-agent")?.trim() || null;
   const referrer =
     requestHeaders.get("referer")?.trim() ||

@@ -11,7 +11,8 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { getCurrentSession } from "@/lib/actions/auth-service";
-import { findOwnedLinkById, findVisitorsByLink } from "@/lib/visitor-service";
+import { findOwnedLinkById } from "@/lib/actions/link-service";
+import { findVisitorsByLink } from "@/lib/visitor-service";
 
 type LinkDetailProps = {
   params: Promise<{

@@ -9,11 +9,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { deleteLinkById, type IShortLink } from "@/lib/actions/link-service";
+import { deleteLinkById, type ILink } from "@/lib/actions/link-service";
 import { buildLink } from "@/lib/utils";
 import { Button } from "../ui/button";
 
-export const columns: ColumnDef<IShortLink>[] = [
+export const columns: ColumnDef<ILink>[] = [
   {
     accessorKey: "url",
     header: "Original Url",
@@ -43,7 +43,7 @@ export const columns: ColumnDef<IShortLink>[] = [
   {
     id: "actions",
     cell: ({ row }) => {
-      const shortlink = row.original;
+      const link = row.original;
 
       return (
         <div className="flex justify-end gap-1">
@@ -52,8 +52,8 @@ export const columns: ColumnDef<IShortLink>[] = [
             size="icon"
             className="cursor-pointer"
             onClick={async () => {
-              await navigator.clipboard.writeText(buildLink(shortlink.id));
-              toast.success("Shrinked-link copied to clipboard!");
+              await navigator.clipboard.writeText(buildLink(link.id));
+              toast.success("Link copied to clipboard!");
             }}
           >
             <ClipboardIcon />
@@ -63,7 +63,7 @@ export const columns: ColumnDef<IShortLink>[] = [
             size="icon"
             className="cursor-pointer"
             onClick={() => {
-              window.open(buildLink(shortlink.id), "_blank");
+              window.open(buildLink(link.id), "_blank");
             }}
           >
             <SquareArrowOutUpRight />
@@ -75,8 +75,8 @@ export const columns: ColumnDef<IShortLink>[] = [
             asChild
           >
             <Link
-              href={`/dashboard/links/${shortlink.id}`}
-              aria-label={`View visitors for ${shortlink.id}`}
+              href={`/dashboard/links/${link.id}`}
+              aria-label={`View visitors for ${link.id}`}
             >
               <UsersIcon />
             </Link>
@@ -88,7 +88,7 @@ export const columns: ColumnDef<IShortLink>[] = [
             onClick={async () => {
               const isConfirmed = confirm("Are you sure?");
 
-              if (isConfirmed) await deleteLinkById(shortlink.id);
+              if (isConfirmed) await deleteLinkById(link.id);
             }}
           >
             <TrashIcon />

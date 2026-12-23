@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Empty,
   EmptyContent,
@@ -5,11 +6,10 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
-import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex min-h-screen max-w-6xl items-center">
+    <div className="mx-auto flex min-h-screen max-w-6xl items-center px-4">
       <Empty className="border border-dashed">
         <EmptyHeader>
           <EmptyTitle>404 - Not Found</EmptyTitle>

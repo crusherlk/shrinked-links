@@ -1,6 +1,6 @@
-import { and, desc, eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { links, linkVisitors } from "@/db/schema";
+import { linkVisitors } from "@/db/schema";
 
 export interface IVisitor {
   id: string;
@@ -11,20 +11,6 @@ export interface IVisitor {
   createdAt: Date;
   updatedAt: Date;
 }
-
-export const findOwnedLinkById = async (id: string, userId: string) => {
-  const [link] = await db
-    .select({
-      id: links.id,
-      url: links.url,
-      createdAt: links.createdAt,
-    })
-    .from(links)
-    .where(and(eq(links.id, id), eq(links.userId, userId)))
-    .limit(1);
-
-  return link;
-};
 
 export const findVisitorsByLink = async (
   linkId: string,

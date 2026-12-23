@@ -4,8 +4,31 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { describeDevice } from "@/lib/user-agent";
 import type { IVisitor } from "@/lib/visitor-service";
 
-const formatTimestamp = (value: Date | string) =>
-  new Date(value).toLocaleString();
+const pad = (value: number) => value.toString().padStart(2, "0");
+
+// Format in UTC with a fixed shape so SSR and client output always match.
+const formatTimestamp = (value: Date | string) => {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "—";
+  }
+
+  return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(
+    date.getUTCDate(),
+  )} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())} UTC`;
+};
+
+const timestampColumn = (
+  accessorKey: "createdAt" | "updatedAt",
+  header: string,
+): ColumnDef<IVisitor> => ({
+  accessorKey,
+  header: () => <div className="text-right">{header}</div>,
+  cell: ({ getValue }) => (
+    <div className="text-right">{formatTimestamp(getValue<Date>())}</div>
+  ),
+});
 
 export const visitorColumns: ColumnDef<IVisitor>[] = [
   {
@@ -26,17 +49,22 @@ export const visitorColumns: ColumnDef<IVisitor>[] = [
     ),
   },
   {
-    accessorKey: "createdAt",
-    header: () => <div className="text-right">First Seen</div>,
-    cell: ({ getValue }) => (
-      <div className="text-right">{formatTimestamp(getValue<Date>())}</div>
-    ),
+    accessorKey: "referrer",
+    header: "Referrer",
+    cell: ({ getValue }) => {
+      const referrer = getValue<string | null>();
+
+      if (!referrer?.trim()) {
+        return <span className="text-muted-foreground">Direct</span>;
+      }
+
+      return (
+        <span className="block max-w-48 truncate" title={referrer}>
+          {referrer}
+        </span>
+      );
+    },
   },
-  {
-    accessorKey: "updatedAt",
-    header: () => <div className="text-right">Last Seen</div>,
-    cell: ({ getValue }) => (
-      <div className="text-right">{formatTimestamp(getValue<Date>())}</div>
-    ),
-  },
+  timestampColumn("createdAt", "First Seen"),
+  timestampColumn("updatedAt", "Last Seen"),
 ];
