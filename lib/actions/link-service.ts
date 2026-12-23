@@ -1,12 +1,14 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { desc, eq, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
-import { db } from "@/db";
-import { isValidUrl } from "../validation";
-import { testTable } from "@/db/schema";
+import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
+import { db } from "@/db";
+import { links, linkVisitors } from "@/db/schema";
+import { isValidUrl } from "../validation";
+import { recordVisitor } from "../visitor";
 import { getCurrentSession } from "./auth-service";
 
 export type CreateActionState = {
@@ -18,7 +20,7 @@ export type CreateActionState = {
 
 const generateShortcode = async () => {
   let loopCount = 0;
-  let shortcode;
+  let shortcode: string | undefined;
 
   while (loopCount < 10) {
     const tempId = nanoid(8);
@@ -35,7 +37,7 @@ const generateShortcode = async () => {
 };
 
 export const createLink = async (
-  prevState: CreateActionState,
+  _prevState: CreateActionState,
   formdata: FormData,
 ): Promise<CreateActionState> => {
   try {
@@ -55,10 +57,10 @@ export const createLink = async (
       };
     }
 
-    const links = await findLinksByUser(session.user.id);
-    const existingLink = links.find((link) => link.url === url);
+    const userLinks = await findLinksByUser(session.user.id);
+    const existingLink = userLinks.find((link) => link.url === url);
 
-    if (links.length >= 5) {
+    if (userLinks.length >= 5) {
       return {
         status: "error",
         errors: {
@@ -99,7 +101,7 @@ export const createLink = async (
       userId: session.user.id,
     };
 
-    await db.insert(testTable).values(payload);
+    await db.insert(links).values(payload);
     revalidatePath("/dashboard");
 
     return {
@@ -120,34 +122,39 @@ export const createLink = async (
 export interface IShortLink {
   id: string;
   url: string;
-  clicks: number;
+  visitorCount: number;
   createdAt: Date;
 }
 
-export const findLinksByUser = async (existingId?: string) => {
+export const findLinksByUser = async (
+  existingId?: string,
+): Promise<IShortLink[]> => {
   const passingId = existingId || (await getCurrentSession()).user.id;
 
-  const foundLinks = await db
-    .select()
-    .from(testTable)
-    .where(eq(testTable.userId, passingId))
-    .orderBy(desc(testTable.createdAt));
-  return foundLinks;
+  return db
+    .select({
+      id: links.id,
+      url: links.url,
+      createdAt: links.createdAt,
+      visitorCount: sql<number>`count(${linkVisitors.id})::int`,
+    })
+    .from(links)
+    .leftJoin(linkVisitors, eq(linkVisitors.linkId, links.id))
+    .where(eq(links.userId, passingId))
+    .groupBy(links.id, links.url, links.createdAt)
+    .orderBy(desc(links.createdAt));
 };
 
 export const deleteLinkById = async (id: string) => {
   await getCurrentSession();
 
-  await db.delete(testTable).where(eq(testTable.id, id));
+  await db.delete(links).where(eq(links.id, id));
   revalidatePath("/dashboard");
 };
 
 // public
 export const findLinkById = async (id: string) => {
-  const foundLinks = await db
-    .select()
-    .from(testTable)
-    .where(eq(testTable.id, id));
+  const foundLinks = await db.select().from(links).where(eq(links.id, id));
 
   return foundLinks[0];
 };
@@ -159,10 +166,8 @@ export const redirectToUrl = async (id: string) => {
     notFound();
   }
 
-  await db
-    .update(testTable)
-    .set({ clicks: sql`${testTable.clicks}+ 1` })
-    .where(eq(testTable.id, existingLink.id));
+  const requestHeaders = await headers();
+  await recordVisitor(existingLink.id, requestHeaders);
 
   // redirect outside
   redirect(existingLink.url);

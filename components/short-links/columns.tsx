@@ -1,11 +1,17 @@
 "use client";
 
-import { ColumnDef } from "@tanstack/react-table";
-import { Button } from "../ui/button";
-import { ClipboardIcon, SquareArrowOutUpRight, TrashIcon } from "lucide-react";
-import { deleteLinkById, IShortLink } from "@/lib/actions/link-service";
+import type { ColumnDef } from "@tanstack/react-table";
+import {
+  ClipboardIcon,
+  SquareArrowOutUpRight,
+  TrashIcon,
+  UsersIcon,
+} from "lucide-react";
+import Link from "next/link";
 import { toast } from "sonner";
+import { deleteLinkById, type IShortLink } from "@/lib/actions/link-service";
 import { buildLink } from "@/lib/utils";
+import { Button } from "../ui/button";
 
 export const columns: ColumnDef<IShortLink>[] = [
   {
@@ -17,8 +23,8 @@ export const columns: ColumnDef<IShortLink>[] = [
     header: "Alias",
   },
   {
-    accessorKey: "clicks",
-    header: () => <div className="text-right">Clicks</div>,
+    accessorKey: "visitorCount",
+    header: () => <div className="text-right">Visitors</div>,
     cell: ({ getValue }) => {
       return <div className="text-right">{getValue<number>()}</div>;
     },
@@ -61,6 +67,19 @@ export const columns: ColumnDef<IShortLink>[] = [
             }}
           >
             <SquareArrowOutUpRight />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            className="cursor-pointer"
+            asChild
+          >
+            <Link
+              href={`/dashboard/links/${shortlink.id}`}
+              aria-label={`View visitors for ${shortlink.id}`}
+            >
+              <UsersIcon />
+            </Link>
           </Button>
           <Button
             variant="destructive"
