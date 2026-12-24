@@ -1,8 +1,8 @@
 "use client";
 
 import type { ColumnDef } from "@tanstack/react-table";
+import type { IVisitor } from "@/lib/actions/visitor-service";
 import { describeDevice } from "@/lib/user-agent";
-import type { IVisitor } from "@/lib/visitor-service";
 
 const pad = (value: number) => value.toString().padStart(2, "0");
 

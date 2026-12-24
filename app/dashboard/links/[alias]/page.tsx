@@ -12,18 +12,18 @@ import {
 } from "@/components/ui/empty";
 import { getCurrentSession } from "@/lib/actions/auth-service";
 import { findOwnedLinkById } from "@/lib/actions/link-service";
-import { findVisitorsByLink } from "@/lib/visitor-service";
+import { findVisitorsByLink } from "@/lib/actions/visitor-service";
 
 type LinkDetailProps = {
   params: Promise<{
-    id: string;
+    alias: string;
   }>;
 };
 
 export default async function LinkDetail({ params }: LinkDetailProps) {
-  const { id } = await params;
+  const { alias } = await params;
   const session = await getCurrentSession();
-  const link = await findOwnedLinkById(id, session.user.id);
+  const link = await findOwnedLinkById(alias, session.user.id);
 
   if (!link) {
     notFound();

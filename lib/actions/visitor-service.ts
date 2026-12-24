@@ -1,4 +1,6 @@
-import { sql } from "drizzle-orm";
+"use server";
+
+import { desc, eq, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { db } from "@/db";
 import { visitors } from "@/db/schema";
@@ -12,7 +14,7 @@ const getFirstHeaderEntry = (value: string | null) => {
   return entry ? entry : null;
 };
 
-export const getVisitorIp = (requestHeaders: RequestHeaders) => {
+const getVisitorIp = (requestHeaders: RequestHeaders) => {
   const forwardedFor = getFirstHeaderEntry(
     requestHeaders.get("x-forwarded-for"),
   );
@@ -25,6 +27,16 @@ export const getVisitorIp = (requestHeaders: RequestHeaders) => {
 
   return realIp || null;
 };
+
+export interface IVisitor {
+  id: string;
+  linkId: string;
+  ip: string;
+  userAgent: string | null;
+  referrer: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
 
 export const recordVisitor = async (
   linkId: string,
@@ -56,4 +68,22 @@ export const recordVisitor = async (
       target: [visitors.linkId, visitors.ip],
       set: { updatedAt: sql`now()` },
     });
+};
+
+export const findVisitorsByLink = async (
+  linkId: string,
+): Promise<IVisitor[]> => {
+  return db
+    .select({
+      id: visitors.id,
+      linkId: visitors.linkId,
+      ip: visitors.ip,
+      userAgent: visitors.userAgent,
+      referrer: visitors.referrer,
+      createdAt: visitors.createdAt,
+      updatedAt: visitors.updatedAt,
+    })
+    .from(visitors)
+    .where(eq(visitors.linkId, linkId))
+    .orderBy(desc(visitors.updatedAt), desc(visitors.createdAt));
 };

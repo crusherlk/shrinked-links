@@ -29,20 +29,22 @@
       "sourceType": "github"
     },
     "domain-modeling": {
-      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-      "computedHash": "0309daaa3e5520b6a1d9c8496bb20284c478748148910730294311ee5690e364",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "computedHash": "e528181cc3ef908ba6267c47ec9877d4ac904fa5e74e7fdd106d4b067a687116",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "drizzle": {
-      "computedHash": "",
+      "commit": "718070a7d622921b01687799a1f9613f36c6f615",
+      "computedHash": "7a88fdbcbdf7de2a5f29e306c8506fb6b0497eb47367272714d0695530505d5c",
       "skillPath": "toolchains/typescript/data/drizzle/SKILL.md",
       "source": "bobmatnyc/claude-mpm-skills",
       "sourceType": "github"
     },
     "find-skills": {
-      "computedHash": "",
+      "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "computedHash": "049631f8f56e3cab50f24a50e0f05aaa2ba8f0181e68e15b4566dad0e5c03883",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
       "sourceType": "github"

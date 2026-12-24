@@ -8,8 +8,8 @@ import { notFound, redirect } from "next/navigation";
 import { db } from "@/db";
 import { links, visitors } from "@/db/schema";
 import { isValidUrl } from "../validation";
-import { recordVisitor } from "../visitor";
 import { getCurrentSession } from "./auth-service";
+import { recordVisitor } from "./visitor-service";
 
 export type CreateActionState = {
   status: "success" | "error" | null;
