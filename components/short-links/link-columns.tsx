@@ -9,14 +9,24 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { deleteLinkById, type ILink } from "@/lib/actions/link-service";
+import { deleteLinkById, type ILink } from "@/actions/link-service";
 import { buildLink } from "@/lib/utils";
 import { Button } from "../ui/button";
+import { dateTimeFormat } from "@/lib/date-format";
 
-export const columns: ColumnDef<ILink>[] = [
+export const linkColumns: ColumnDef<ILink>[] = [
   {
     accessorKey: "url",
     header: "Original Url",
+    cell: ({ getValue }) => {
+      const url = getValue<string>();
+
+      return (
+        <span className="block max-w-80 truncate" title={url}>
+          {url}
+        </span>
+      );
+    },
   },
   {
     accessorKey: "id",
@@ -26,7 +36,9 @@ export const columns: ColumnDef<ILink>[] = [
     accessorKey: "visitorCount",
     header: () => <div className="text-right">Visitors</div>,
     cell: ({ getValue }) => {
-      return <div className="text-right">{getValue<number>()}</div>;
+      return (
+        <div className="text-right tabular-nums">{getValue<number>()}</div>
+      );
     },
   },
   {
@@ -34,8 +46,8 @@ export const columns: ColumnDef<ILink>[] = [
     header: () => <div className="text-right">Created At</div>,
     cell: ({ getValue }) => {
       return (
-        <div className="text-right">
-          {String(getValue<Date>().toLocaleDateString())}
+        <div className="text-right tabular-nums">
+          {dateTimeFormat(getValue<Date>())}
         </div>
       );
     },
@@ -58,7 +70,7 @@ export const columns: ColumnDef<ILink>[] = [
           >
             <ClipboardIcon />
           </Button>
-          <Button
+          {/* <Button
             variant="outline"
             size="icon"
             className="cursor-pointer"
@@ -67,7 +79,7 @@ export const columns: ColumnDef<ILink>[] = [
             }}
           >
             <SquareArrowOutUpRight />
-          </Button>
+          </Button> */}
           <Button
             variant="outline"
             size="icon"

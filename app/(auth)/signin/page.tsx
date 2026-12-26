@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Field, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { signinUser } from "@/lib/actions/auth-service";
+import { signinUser } from "@/actions/auth-service";
 import Link from "next/link";
 import { useActionState } from "react";
 

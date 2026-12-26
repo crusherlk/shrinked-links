@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { createLink } from "@/lib/actions/link-service";
+import { createLink } from "@/actions/link-service";
 import { LoaderCircleIcon, LoaderIcon } from "lucide-react";
 
 function LinkForm() {

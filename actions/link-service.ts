@@ -7,7 +7,7 @@ import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/db";
 import { links, visitors } from "@/db/schema";
-import { isValidUrl } from "../validation";
+import { isValidUrl } from "../lib/validation";
 import { getCurrentSession } from "./auth-service";
 import { recordVisitor } from "./visitor-service";
 

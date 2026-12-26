@@ -1,7 +1,7 @@
 "use server";
 
 import z from "zod";
-import { auth } from "../auth";
+import { auth } from "../lib/auth";
 import { isAPIError } from "better-auth/api";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";

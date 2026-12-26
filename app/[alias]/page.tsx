@@ -1,4 +1,4 @@
-import { redirectToUrl } from "@/lib/actions/link-service";
+import { redirectToUrl } from "@/actions/link-service";
 
 type AliasProps = {
   params: Promise<{

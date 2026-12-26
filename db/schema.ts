@@ -3,6 +3,7 @@ import {
   pgTable,
   timestamp,
   unique,
+  uuid,
   varchar,
 } from "drizzle-orm/pg-core";
 
@@ -20,7 +21,7 @@ export const links = pgTable(
 export const visitors = pgTable(
   "visitors",
   {
-    id: varchar({ length: 21 }).notNull().primaryKey(),
+    id: uuid().primaryKey().defaultRandom(),
     linkId: varchar({ length: 10 })
       .notNull()
       .references(() => links.id, { onDelete: "cascade" }),

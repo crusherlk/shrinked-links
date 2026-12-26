@@ -1,7 +1,7 @@
-import { columns } from "@/components/short-links/columns";
+import { linkColumns } from "@/components/short-links/link-columns";
 import { DataTable } from "@/components/short-links/data-table";
 import LinkForm from "./link-form";
-import { findLinksByUser } from "@/lib/actions/link-service";
+import { findLinksByUser } from "@/actions/link-service";
 import {
   Empty,
   EmptyDescription,
@@ -19,7 +19,7 @@ export default async function Dashboard() {
       <LinkForm />
 
       {shortLinks && shortLinks.length > 0 ? (
-        <DataTable columns={columns} data={shortLinks} />
+        <DataTable columns={linkColumns} data={shortLinks} />
       ) : (
         <Empty className="border border-dashed">
           <EmptyHeader>

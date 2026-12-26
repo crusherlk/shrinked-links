@@ -1,7 +1,6 @@
 "use server";
 
 import { desc, eq, sql } from "drizzle-orm";
-import { nanoid } from "nanoid";
 import { db } from "@/db";
 import { visitors } from "@/db/schema";
 
@@ -58,7 +57,6 @@ export const recordVisitor = async (
   await db
     .insert(visitors)
     .values({
-      id: nanoid(),
       linkId,
       ip,
       userAgent,
