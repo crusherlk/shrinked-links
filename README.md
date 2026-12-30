@@ -26,6 +26,6 @@ A visitor-first link shortener. Shrink long `https://` URLs and see who visited 
 
 - Next.js 16, React 19, TypeScript
 - Tailwind CSS v4, shadcn/ui, Radix UI, TanStack Table
-- PostgreSQL (Neon), Drizzle ORM and drizzle-kit
+- PostgreSQL (Neon), Drizzle ORM
 - Better Auth, Zod
 - pnpm, Biome
