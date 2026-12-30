@@ -1,9 +1,9 @@
-import React from "react";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import type React from "react";
 import Footer from "@/components/system/footer";
 import Header from "@/components/system/header";
 import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 
 type LayoutProps = {
   children: React.ReactNode;

@@ -1,30 +1,31 @@
-# 🔗 Shrinked.
+# shrinked.
 
-Link shortner application built with Next.js. First project built with Agentic-AI coding, This application isn't end-to-end tested. I mainly focused on core functionalities and learning how to control agents.
+make your links less.
 
-## Technologies
+A visitor-first link shortener. Shrink long `https://` URLs and see who visited them. Visitors don't need an account.
 
-- `Next.js`
-- `Tyoescript`
-- `Tailwind CSS`
-- `Drizzle ORM`
-- `PostgreSQL`
+**Live:** https://shrinked-links.vercel.app/
 
 ## Features
 
-- Modern minimal user interface design
-- After figuring out what you want to `shrink`, one click of a button and within a blink the url will be shrinked and ready to share.
-- Track the url engagement via `shrinked`'s minimal dashboard
+- Sign up with email and password
+- Create 8-character short links and copy them in one click
+- Keep up to 5 active links, with no duplicates
+- See each link's visitor count and created date
+- View each visitor's IP, device, referrer and last seen time
+- Delete a link along with its visitor data
 
+## Tracking
 
-## Running the Project
+- A visitor is one unique IP per link. Repeat clicks only update "last seen".
+- Device and referrer come from the first visit.
+- Bots and your own clicks are counted too.
+- IP addresses are stored unhashed, a deliberate privacy trade-off.
 
-If you want to see the project in action [click here](https://shrinked-links.vercel.app/).
+## Tech stack
 
-To run this project on your local environment, follow these steps:
-
-1. Clone the repository to your local environment.
-2. Run `npm i` in the project directory to install the dependancies.
-3. Setup a database & environment variables according to the example format in the `.example.env`.
-4. Run `npm start` to get the project started.
-5. Open localhost:3000 (or the address shown in your console) in your web browser to view the appplication.
+- Next.js 16, React 19, TypeScript
+- Tailwind CSS v4, shadcn/ui, Radix UI, TanStack Table
+- PostgreSQL (Neon), Drizzle ORM and drizzle-kit
+- Better Auth, Zod
+- pnpm, Biome

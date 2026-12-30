@@ -1,8 +1,8 @@
-import { auth } from "@/lib/auth";
 import { LinkIcon } from "lucide-react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import React from "react";
+import type React from "react";
+import { auth } from "@/lib/auth";
 
 export default async function AuthLayout({
   children,

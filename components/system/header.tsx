@@ -1,14 +1,14 @@
 "use client";
 
+import { LogOutIcon } from "lucide-react";
+import { signOut } from "@/actions/auth-service";
+import { Avatar, AvatarFallback } from "../ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
-import { Avatar, AvatarFallback } from "../ui/avatar";
-import { LogOutIcon } from "lucide-react";
-import { signOut } from "@/actions/auth-service";
 
 export default function Header({ username }: { username: string }) {
   return (

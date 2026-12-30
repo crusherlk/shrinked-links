@@ -1,7 +1,7 @@
-import { linkColumns } from "@/components/short-links/link-columns";
-import { DataTable } from "@/components/short-links/data-table";
-import LinkForm from "./link-form";
+import { LinkIcon } from "lucide-react";
 import { findLinksByUser } from "@/actions/link-service";
+import { DataTable } from "@/components/short-links/data-table";
+import { linkColumns } from "@/components/short-links/link-columns";
 import {
   Empty,
   EmptyDescription,
@@ -9,7 +9,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { LinkIcon } from "lucide-react";
+import LinkForm from "./link-form";
 
 export default async function Dashboard() {
   const shortLinks = await findLinksByUser();

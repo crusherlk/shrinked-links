@@ -2,8 +2,8 @@
 
 import type { ColumnDef } from "@tanstack/react-table";
 import type { IVisitor } from "@/actions/visitor-service";
-import { describeDevice } from "@/lib/user-agent";
 import { dateTimeFormat } from "@/lib/date-format";
+import { describeDevice } from "@/lib/user-agent";
 
 export const visitorColumns: ColumnDef<IVisitor>[] = [
   {

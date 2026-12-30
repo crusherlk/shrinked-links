@@ -1,11 +1,11 @@
 "use client";
 
+import { LoaderCircleIcon, LoaderIcon } from "lucide-react";
 import { useActionState } from "react";
+import { createLink } from "@/actions/link-service";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { createLink } from "@/actions/link-service";
-import { LoaderCircleIcon, LoaderIcon } from "lucide-react";
 
 function LinkForm() {
   const [state, dispatchAction, isPending] = useActionState(createLink, {

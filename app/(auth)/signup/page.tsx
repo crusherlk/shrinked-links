@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { signupUser } from "@/actions/auth-service";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { signupUser } from "@/actions/auth-service";
 
 export default function SignUpPage() {
   const [signupState, dispatchSignup, isSignupPending] = useActionState(

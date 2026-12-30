@@ -1,6 +1,9 @@
 import { ArrowLeftIcon, UsersIcon } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getCurrentSession } from "@/actions/auth-service";
+import { findOwnedLinkById } from "@/actions/link-service";
+import { findVisitorsByLink } from "@/actions/visitor-service";
 import { DataTable } from "@/components/short-links/data-table";
 import { visitorColumns } from "@/components/short-links/visitor-columns";
 import {
@@ -10,9 +13,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { getCurrentSession } from "@/actions/auth-service";
-import { findOwnedLinkById } from "@/actions/link-service";
-import { findVisitorsByLink } from "@/actions/visitor-service";
 
 type LinkDetailProps = {
   params: Promise<{

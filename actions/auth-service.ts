@@ -1,10 +1,10 @@
 "use server";
 
+import { isAPIError } from "better-auth/api";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import z from "zod";
 import { auth } from "../lib/auth";
-import { isAPIError } from "better-auth/api";
-import { redirect } from "next/navigation";
-import { headers } from "next/headers";
 
 const signinSchema = z.object({
   email: z.email({ error: "Please enter a valid email address." }),
